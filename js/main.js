@@ -7,7 +7,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 const siteRoot=new URL('../',document.currentScript.src);
 const siteAsset=path=>new URL(path,siteRoot).href;
 const hero=document.querySelector('.hero');
-const heroSources=['assets/hero.webp','assets/hero.png','assets/hero.jpg','assets/hero.jpeg'];
+const heroSources=['assets/hero.png'];
 function loadHero(i){if(i>=heroSources.length)return;const img=new Image();img.onload=()=>{hero.style.setProperty('--hero-image', 'url('+JSON.stringify(img.src)+')');hero.classList.add('has-photo');};img.onerror=()=>loadHero(i+1);img.src=siteAsset(heroSources[i]);}
 if(hero)loadHero(0);
 const brandLogo=document.getElementById('brandLogo');
