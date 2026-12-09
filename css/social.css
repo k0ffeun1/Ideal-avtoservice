@@ -6,7 +6,7 @@
 .header .header-social{gap:6px}
 .header .header-social a{width:33px;height:33px}
 .header .mobile-social{display:none}
-.footer .footer-social{margin-top:19px}
+.footer .footer-social{margin:0}
 @media(min-width:1251px) and (max-width:1400px){.header .header-inner{gap:12px;padding-inline:24px}.header .nav{gap:12px}.header-contact{gap:9px}.header .header-book{padding-inline:14px}}
 @media(max-width:1250px){.header .menu-toggle{display:block;flex-shrink:0}.header .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:18px 24px;border-bottom:1px solid var(--border);flex-direction:column;gap:16px;font-size:15px}.header .nav.open{display:flex}.header .mobile-call{display:block}.header-contact{margin-left:auto}}
 @media(max-width:760px){.header .nav{top:68px}.header .header-social{display:none}.header .mobile-social{display:flex;gap:10px;margin-top:3px}.header .mobile-social a{width:40px;height:40px}}
