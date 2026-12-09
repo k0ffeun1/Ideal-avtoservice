@@ -16,10 +16,12 @@
   .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:68px 0 0;background:var(--bg)}
   .hero:before,.hero.has-photo:before{
     position:relative;inset:auto;display:block;flex:none;
-    width:100%;height:calc(60vh - 40.8px);height:calc(60svh - 40.8px);min-height:220px;aspect-ratio:auto;max-height:none;
+    --hero-photo-height:max(220px,calc(60vh - 40.8px));--hero-photo-height:max(220px,calc(60svh - 40.8px));
+    width:100%;height:var(--hero-photo-height);min-height:220px;aspect-ratio:auto;max-height:none;
     background-color:var(--bg);
     background-image:linear-gradient(180deg,rgba(11,15,20,.02) 0%,rgba(11,15,20,.04) 65%,rgba(11,15,20,.12) 80%,var(--bg) 100%),var(--hero-image,url('../assets/hero.png'));
-    background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,center;
+    /* Original 1672 × 941 photo: crop the upper 19.4% (sky) and keep the lower car and pavement. */
+    background-repeat:no-repeat;background-size:100% 100%,max(100%,calc(var(--hero-photo-height) * 2.205)) auto;background-position:center,center bottom;
     pointer-events:none
   }
   .hero .hero-grid,.hero .photo-note{display:none}
