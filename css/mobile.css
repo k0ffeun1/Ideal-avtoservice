@@ -1,4 +1,4 @@
-/* Mobile hero: 60/40 split of the viewport below the fixed header. */
+/* Mobile hero: preserve the 60% photo crop and overlap its dark lower edge with the content. */
 .header .header-mobile-phone{display:none}
 @media(max-width:760px){
   html{scroll-padding-top:80px}
@@ -13,19 +13,19 @@
   .header .menu-toggle{flex:0 0 44px;height:44px}
   .header .nav{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}
 
-  .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:68px 0 0;background:var(--bg)}
+  .hero{--hero-overlap:clamp(26px,6.6vh,60px);--hero-overlap:clamp(26px,6.6svh,60px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:68px 0 0;background:var(--bg)}
   .hero:before,.hero.has-photo:before{
     position:relative;inset:auto;display:block;flex:none;
     --hero-photo-height:max(220px,calc(60vh - 40.8px));--hero-photo-height:max(220px,calc(60svh - 40.8px));
     width:100%;height:var(--hero-photo-height);min-height:220px;aspect-ratio:auto;max-height:none;
     background-color:var(--bg);
-    background-image:linear-gradient(180deg,rgba(11,15,20,.02) 0%,rgba(11,15,20,.04) 65%,rgba(11,15,20,.12) 80%,var(--bg) 100%),var(--hero-image,url('../assets/hero.png'));
+    background-image:linear-gradient(180deg,rgba(11,15,20,.16) 0%,rgba(11,15,20,.18) 60%,rgba(11,15,20,.34) 78%,rgba(11,15,20,.88) 89%,var(--bg) 100%),var(--hero-image,url('../assets/hero.png'));
     /* Original 1672 × 941 photo: crop the upper 19.4% (sky) and keep the lower car and pavement. */
     background-repeat:no-repeat;background-size:100% 100%,max(100%,calc(var(--hero-photo-height) * 2.205)) auto;background-position:center,center bottom;
     pointer-events:none
   }
   .hero .hero-grid,.hero .photo-note{display:none}
-  .hero .hero-content{width:100%;max-width:580px;margin:0 auto;padding:8px 20px 14px;flex:1 0 auto;min-height:calc(40vh - 27.2px);min-height:calc(40svh - 27.2px);display:flex;flex-direction:column;justify-content:center}
+  .hero .hero-content{width:100%;max-width:580px;margin:calc(-1 * var(--hero-overlap)) auto 0;padding:0 20px 14px;z-index:1;flex:1 0 auto;min-height:calc(40vh - 27.2px);min-height:calc(40svh - 27.2px);display:flex;flex-direction:column;justify-content:flex-start}
   .hero h1{max-width:none;font-size:clamp(22px,6.3vw,34px);line-height:1.22;letter-spacing:-.045em;text-wrap:initial}
   .hero p{font-size:clamp(12px,3.55vw,15px);line-height:1.5;margin-top:10px}
   .hero .actions{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px;margin-top:14px}
