@@ -7,9 +7,19 @@
 #reviews .reviews-rating>span{font-size:12px;color:var(--text-muted)}
 #reviews .reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 #reviews .review-entry{min-width:0;padding:24px 0;border-top:1px solid var(--border)}
-#reviews .review-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+#reviews .review-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#reviews .review-author{display:flex;align-items:center;gap:12px;min-width:0}
+#reviews .review-avatar{position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--avatar-bg,#20392c);color:var(--avatar-fg,#b7dfc3);font:600 14px/1 var(--font-body);border:1px solid rgba(151,168,174,.14)}
+#reviews .review-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#reviews .review-avatar[data-tone="2"]{--avatar-bg:#233544;--avatar-fg:#bdd5ec}
+#reviews .review-avatar[data-tone="3"]{--avatar-bg:#3a3042;--avatar-fg:#e3cce9}
+#reviews .review-avatar[data-tone="4"]{--avatar-bg:#3b3529;--avatar-fg:#e5d4ad}
+#reviews .review-stars{flex-shrink:0}
+@media(max-width:760px){#reviews .review-author{gap:10px}#reviews .review-avatar{flex-basis:38px;width:38px;height:38px;font-size:13px}#reviews .review-meta{gap:8px}#reviews .review-meta h3{font-size:14px;overflow-wrap:anywhere}#reviews .review-stars{font-size:13px;letter-spacing:1px}}
+
 #reviews .review-meta h3{margin:0;font:600 16px/1.45 var(--font-body);color:var(--text)}
 #reviews .review-stars{font:400 15px/1 var(--font-body);letter-spacing:2px;color:var(--accent);white-space:nowrap}
+@media(max-width:760px){#reviews .review-stars{font-size:13px;letter-spacing:1px}}
 #reviews .review-entry p{margin:0;color:var(--text-muted);font-size:14px;line-height:1.75}
 #reviews .reviews-more{border-top:1px solid var(--border)}
 #reviews .reviews-more summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;padding:17px 0;cursor:pointer;color:var(--accent);font-size:14px;font-weight:600}
