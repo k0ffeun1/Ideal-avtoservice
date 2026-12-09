@@ -3,15 +3,15 @@
 .hero .hero-book-mobile,.hero .hero-scroll-services{display:none}
 @media(max-width:760px){
   html{scroll-padding-top:80px}
-  .header .header-inner{height:68px;padding-inline:16px;gap:8px}
+  .header .header-inner{height:68px;padding-inline:20px;gap:10px}
   .header .logo{min-width:0;gap:5px}
-  .header .logo.has-brand-logo{min-width:62px}
-  .header .brand-logo{height:48px;max-width:76px;transform:scale(1.25)}
-  .header .header-contact{gap:7px;margin-left:auto}
-  .header .header-mobile-phone,.header .header-map{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--border);border-radius:11px;color:var(--accent)}
-  .header .header-mobile-phone svg,.header .header-map svg{width:20px;height:20px}
-  .header .header-book{min-height:44px;padding:10px 12px;font-size:13px;white-space:nowrap}
-  .header .menu-toggle{flex:0 0 44px;height:44px}
+  .header .logo.has-brand-logo{min-width:62px;justify-content:flex-start}
+  .header .brand-logo{height:52px;max-width:84px;transform:none}
+  .header .header-contact{gap:0;margin-left:auto}
+  .header .header-mobile-phone{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--border);border-radius:11px;color:var(--accent)}
+  .header .header-mobile-phone svg{width:21px;height:21px}
+  .header .header-book,.header .header-map,.header .header-phone-block{display:none}
+  .header .menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:11px;padding:0;line-height:1;font-size:20px}
   .header .nav{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}
 
   .hero{--hero-overlap:clamp(26px,6.6vh,60px);--hero-overlap:clamp(26px,6.6svh,60px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:68px 0 0;background:var(--bg)}
@@ -46,12 +46,9 @@
   .hero .hero-scroll-services:hover,.hero .hero-scroll-services:focus-visible{color:var(--accent)}
   .hero .trust{margin-bottom:12px}
 }
-@media(max-width:439px){.header .header-map{display:none}}
 @media(max-width:360px){
-  .header .header-inner{padding-inline:12px;gap:6px}
-  .header .header-contact{gap:6px}
+  .header .header-inner{padding-inline:16px;gap:8px}
   .header .logo.has-brand-logo{min-width:52px}
-  .header .header-book{padding-inline:9px;font-size:12px}
   .hero .hero-content{padding-inline:16px}
   .hero h1{font-size:clamp(21px,6.65vw,24px)}
   .hero .trust{gap:7px}
