@@ -103,26 +103,26 @@ html{scrollbar-color:#43B75D #0B0F14;scrollbar-width:thin}
 @media(max-width:760px){#about .about-grid{grid-template-columns:minmax(0,1fr);gap:24px}#about .about-points{grid-template-rows:none;grid-auto-rows:auto}#about .about-points article{padding:16px 0}#about .about-points article:last-child{padding-bottom:0}}
 
 
-/* Gallery v0.1.20: centered coverflow, muted emerald edge treatment. */
+/* Gallery v0.1.22: centered coverflow, neutral black vignette. */
 #gallery{position:relative;overflow:hidden}
 #gallery .gallery-head{margin-bottom:28px}
 #gallery .gallery-head .section-sub{margin:0}
 #gallery .gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
 #gallery .gallery-slide{margin:0;min-width:0;scroll-snap-align:start}
-#gallery .gallery-open{position:relative;display:block;overflow:hidden;border-radius:10px;background:var(--surface);aspect-ratio:4/3;cursor:zoom-in}
+#gallery .gallery-open{position:relative;display:block;overflow:hidden;border-radius:70px;background:var(--surface);aspect-ratio:4/3;cursor:zoom-in}
 #gallery .gallery-open img{display:block;width:100%;height:100%;object-fit:cover}
 #gallery .gallery-slide figcaption{font-size:13px;color:var(--text-muted);padding-top:12px}
-#gallery .gallery-open:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(9,53,28,.12) 65%,rgba(5,27,17,.64) 100%),linear-gradient(90deg,rgba(13,69,38,.22),transparent 25%,transparent 75%,rgba(13,69,38,.22));border-radius:inherit}
+#gallery .gallery-open:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 28%,rgba(0,0,0,.20) 58%,rgba(0,0,0,.74) 100%),linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.10) 22%,transparent 50%,rgba(0,0,0,.10) 78%,rgba(0,0,0,.62));border-radius:inherit}
 #gallery .gallery-track.is-coverflow{display:block;position:relative;height:clamp(280px,35vw,426px);overflow:hidden;scroll-snap-type:none;touch-action:pan-y;isolation:isolate}
 #gallery .gallery-track.is-coverflow .gallery-slide{position:absolute;top:50%;left:50%;width:61%;height:100%;transform:translate(-50%,-50%) translateX(calc(var(--offset,0) * 62%)) scale(var(--scale,.79));opacity:var(--opacity,0);z-index:var(--depth,0);pointer-events:none;transition:transform .48s cubic-bezier(.2,.7,.25,1),opacity .38s;will-change:transform,opacity}
 #gallery .gallery-track.is-coverflow .gallery-slide.is-visible{pointer-events:auto}
 #gallery .gallery-track.is-coverflow .gallery-open{height:100%;aspect-ratio:auto}
 #gallery .gallery-track.is-coverflow .gallery-slide figcaption{display:none}
 #gallery .gallery-track.is-coverflow .gallery-slide:not(.is-current) .gallery-open{cursor:pointer}
-#gallery .gallery-track.is-coverflow .gallery-slide img{filter:saturate(.88) brightness(.66);transition:filter .4s}
-#gallery .gallery-track.is-coverflow .gallery-slide.is-current img{filter:saturate(.96) brightness(1)}
-#gallery .gallery-track.is-coverflow .gallery-slide.is-current .gallery-open{box-shadow:inset 0 0 0 1px rgba(67,183,93,.35)}
-#gallery .gallery-track.is-coverflow .gallery-slide.is-current .gallery-open:after{box-shadow:inset 0 0 0 1px rgba(67,183,93,.35)}
+#gallery .gallery-track.is-coverflow .gallery-slide img{filter:saturate(.82) brightness(.38);transition:filter .4s}
+#gallery .gallery-track.is-coverflow .gallery-slide.is-current img{filter:saturate(.92) brightness(.48)}
+
+
 #gallery .gallery-track.is-coverflow:before,#gallery .gallery-track.is-coverflow:after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:12;pointer-events:none}
 #gallery .gallery-track.is-coverflow:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 #gallery .gallery-track.is-coverflow:after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
@@ -150,23 +150,20 @@ html{scrollbar-color:#43B75D #0B0F14;scrollbar-width:thin}
 @media(max-width:560px){#gallery .gallery-head{margin-bottom:22px}#gallery .gallery-track:not(.is-coverflow){grid-auto-columns:88%;gap:12px}.gallery-dialog{padding:48px 36px 16px}.gallery-dialog .gallery-modal-prev,.gallery-dialog .gallery-modal-next{width:30px;height:38px;border-radius:8px}}
 @media(prefers-reduced-motion:reduce){#gallery .gallery-slide,#gallery .gallery-open img,#gallery .gallery-progress span,#gallery .gallery-nav button{transition:none!important}}
 
-/* Temporary live gallery design controls. */
-#gallery{--gallery-radius:28px;--gallery-center-brightness:.55;--gallery-side-brightness:.43;--gallery-edge:.64;--gallery-edge-mid:.12;--gallery-edge-side:.22}
-#gallery .gallery-open{border-radius:var(--gallery-radius)}
-#gallery .gallery-open:after{background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(9,53,28,var(--gallery-edge-mid)) 65%,rgba(5,27,17,var(--gallery-edge)) 100%),linear-gradient(90deg,rgba(13,69,38,var(--gallery-edge-side)),transparent 25%,transparent 75%,rgba(13,69,38,var(--gallery-edge-side)))}
-#gallery .gallery-track.is-coverflow .gallery-slide img{filter:saturate(.88) brightness(var(--gallery-side-brightness))}
-#gallery .gallery-track.is-coverflow .gallery-slide.is-current img{filter:saturate(.96) brightness(var(--gallery-center-brightness))}
-#gallery .gallery-bottom{display:flex;justify-content:center;align-items:center;gap:22px}
-#gallery .gallery-progress{width:clamp(70px,16vw,180px)}
-#gallery .gallery-preview-tools{max-width:760px;margin:26px auto 0;padding:16px 20px;border:1px solid var(--border);border-radius:14px;background:rgba(20,26,34,.72)}
-#gallery .gallery-preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:var(--text)}
-#gallery .gallery-preview-head button{background:none;border:0;color:var(--accent);padding:4px 8px;font-size:12px}
-#gallery .gallery-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-#gallery .gallery-preview-grid label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11px;color:var(--text-muted)}
-#gallery .gallery-preview-grid output{color:var(--accent);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-#gallery .gallery-preview-grid input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
-#gallery .gallery-preview-note{font-size:10px;color:var(--text-muted);margin-top:12px}
-@media(max-width:760px){#gallery .gallery-preview-grid{grid-template-columns:1fr;gap:12px}#gallery .gallery-bottom{gap:15px}}
+
+/* Refined gallery controls: slim progress, pill counter, rounded-square arrows. */
+#gallery .gallery-bottom{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px}
+#gallery .gallery-progress{width:clamp(110px,18vw,220px);height:3px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+#gallery .gallery-progress span{border-radius:999px}
+#gallery .gallery-nav{gap:10px}
+#galleryPosition{display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(20,26,34,.82);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em}
+#gallery .gallery-nav button,.gallery-dialog button{width:48px;height:48px;border:1px solid rgba(255,255,255,.10);background:rgba(20,26,34,.82);color:#fff;border-radius:16px;transition:border-color .2s,background .2s,color .2s}
+#gallery .gallery-nav button svg{width:20px;height:20px}
+#gallery .gallery-nav button:hover,.gallery-dialog button:hover{background:#43B75D;color:#08110b;border-color:#43B75D}
+@media(max-width:760px){#gallery .gallery-bottom{gap:12px}#gallery .gallery-progress{width:90px}#gallery .gallery-nav{gap:8px}#gallery .gallery-nav button{width:40px;height:40px;border-radius:14px}#galleryPosition{min-width:80px;height:40px;padding:0 14px;font-size:12px}}
+@media(max-width:360px){#gallery .gallery-bottom{flex-wrap:wrap}#gallery .gallery-progress{width:100%;max-width:180px}}
+@media(max-width:560px){.gallery-dialog .gallery-modal-prev,.gallery-dialog .gallery-modal-next{width:30px;height:38px;border-radius:8px}}
+@media(prefers-reduced-motion:reduce){#gallery .gallery-nav button,.gallery-dialog button{transition:none!important}}
 </style></head>
 <body><header class="header"><div class="container header-inner"><a class="logo" href="#home" aria-label="Идеал — главная"><img id="brandLogo" class="brand-logo" alt="Автосервис Идеал" width="70" height="62" hidden><span class="logo-mark" aria-hidden="true">И</span><span class="logo-text">ИДЕАЛ<small>АВТОСЕРВИС</small></span></a><nav class="nav" id="nav" aria-label="Основное меню"><a href="#about">О компании</a><a href="#services">Услуги</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a><a class="mobile-call" href="tel:+79272767160">Позвонить: +7 (927) 276-71-60</a><a class="mobile-call" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D0%9F%D1%80%D0%BE%D0%BB%D0%B5%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20130%D0%92" target="_blank" rel="noopener noreferrer">Открыть карту</a><a class="mobile-call" href="#contact">Записаться</a></nav><div class="header-contact"><a class="header-map" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D0%9F%D1%80%D0%BE%D0%BB%D0%B5%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20130%D0%92" target="_blank" rel="noopener noreferrer" aria-label="Автосервис на Яндекс Картах" title="Открыть карту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></a><div class="header-phone-block"><a class="header-phone-link" href="tel:+79272767160">+7 (927) 276-71-60</a><span class="header-hours"><i aria-hidden="true"></i>Пн–Пт, 09:00–18:00</span></div><a class="btn header-book" href="#contact">Записаться</a></div><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">☰</button></div></header>
 <main><section class="hero" id="home"><div class="hero-grid"></div><div class="container hero-content"><h1>Ваш автомобиль<br>в <span>надёжных руках</span></h1><p>Диагностика, ремонт и техническое обслуживание автомобилей разных марок.</p><div class="actions"><a class="btn" href="#contact">Записаться на сервис <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#services">Наши услуги</a></div><div class="trust" aria-label="Преимущества автосервиса"><div><a class="trust-rating" href="https://yandex.com/maps/org/autoservice_ideal/79290330406/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Рейтинг 5.0 на Яндекс Картах, читать отзывы"><strong>5.0 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></strong><span>Рейтинг на Яндекс Картах</span></a></div><div><strong>С 2012</strong><span>Работаем в Саранске</span></div><div><strong>До 24 мес.</strong><span>Гарантия по условиям сервиса</span></div></div></div><span class="photo-note">Предпросмотр · место для оригинальной фотографии</span></section>
@@ -189,10 +186,10 @@ html{scrollbar-color:#43B75D #0B0F14;scrollbar-width:thin}
 <figure class="gallery-slide"><a class="gallery-open" href="https://images.pexels.com/photos/8986040/pexels-photo-8986040.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" data-index="6" data-local="assets/gallery-07.webp" data-stock="true" aria-label="Увеличить фото: Работа с двигателем"><img src="https://images.pexels.com/photos/8986040/pexels-photo-8986040.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Работа с двигателем" loading="lazy" decoding="async" width="640" height="480"></a></figure>
 <figure class="gallery-slide"><a class="gallery-open" href="https://images.pexels.com/photos/8985615/pexels-photo-8985615.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" data-index="7" data-local="assets/gallery-08.webp" data-stock="true" aria-label="Увеличить фото: Слесарный ремонт"><img src="https://images.pexels.com/photos/8985615/pexels-photo-8985615.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Слесарный ремонт" loading="lazy" decoding="async" width="640" height="480"></a></figure>
 <figure class="gallery-slide"><a class="gallery-open" href="https://images.pexels.com/photos/8985660/pexels-photo-8985660.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" data-index="8" data-local="assets/gallery-09.webp" data-stock="true" aria-label="Увеличить фото: Работа с колесом"><img src="https://images.pexels.com/photos/8985660/pexels-photo-8985660.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Работа с колесом" loading="lazy" decoding="async" width="640" height="480"></a></figure>
-<figure class="gallery-slide"><a class="gallery-open" href="https://images.pexels.com/photos/8985667/pexels-photo-8985667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" data-index="9" data-local="assets/gallery-10.webp" data-stock="true" aria-label="Увеличить фото: Автомобиль на подъёмнике"><img src="https://images.pexels.com/photos/8985667/pexels-photo-8985667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Автомобиль на подъёмнике" loading="lazy" decoding="async" width="640" height="480"></a></figure></div><div class="gallery-bottom"><div class="gallery-progress" aria-hidden="true"><span></span></div><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><span id="galleryPosition" aria-live="polite">01 / 10</span><button type="button" class="gallery-next" aria-label="Следующая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div><div class="gallery-preview-tools" aria-label="Временная настройка галереи"><div class="gallery-preview-head"><strong>Настройка галереи</strong><button type="button" id="gallerySettingsReset">Сброс</button></div><div class="gallery-preview-grid"><label for="galleryDark">Затемнение центра <output id="galleryDarkValue" for="galleryDark">45%</output><input id="galleryDark" type="range" min="0" max="90" value="45" step="1"></label><label for="galleryEdge">Зелёное затемнение краёв <output id="galleryEdgeValue" for="galleryEdge">64%</output><input id="galleryEdge" type="range" min="0" max="100" value="64" step="1"></label><label for="galleryRadius">Скругление <output id="galleryRadiusValue" for="galleryRadius">28 px</output><input id="galleryRadius" type="range" min="0" max="70" value="28" step="1"></label></div><p class="gallery-preview-note">Временный предпросмотр: 6 фото с сайта «Идеала» и 4 примера Pexels. Настройки сохраняются в этом браузере, если доступно локальное хранилище.</p></div></div><dialog class="gallery-dialog" aria-label="Просмотр фотографии"><button type="button" class="gallery-close" aria-label="Закрыть фотографию">×</button><button type="button" class="gallery-modal-prev" aria-label="Предыдущая фотография">‹</button><figure><img alt=""></figure><button type="button" class="gallery-modal-next" aria-label="Следующая фотография">›</button></dialog></section>
+<figure class="gallery-slide"><a class="gallery-open" href="https://images.pexels.com/photos/8985667/pexels-photo-8985667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" data-index="9" data-local="assets/gallery-10.webp" data-stock="true" aria-label="Увеличить фото: Автомобиль на подъёмнике"><img src="https://images.pexels.com/photos/8985667/pexels-photo-8985667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="Автомобиль на подъёмнике" loading="lazy" decoding="async" width="640" height="480"></a></figure></div><div class="gallery-bottom"><div class="gallery-progress" aria-hidden="true"><span></span></div><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><span id="galleryPosition" aria-live="polite">01 — 10</span><button type="button" class="gallery-next" aria-label="Следующая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div></div><dialog class="gallery-dialog" aria-label="Просмотр фотографии"><button type="button" class="gallery-close" aria-label="Закрыть фотографию">×</button><button type="button" class="gallery-modal-prev" aria-label="Предыдущая фотография">‹</button><figure><img alt=""></figure><button type="button" class="gallery-modal-next" aria-label="Следующая фотография">›</button></dialog></section>
 <section id="reviews"><div class="container"><span class="label">05 / Отзывы</span><h2 class="section-title">Мнение клиентов</h2><p class="section-sub">Читайте отзывы об автосервисе на действующем сайте. В новую версию добавим проверенные отзывы без вымышленных оценок.</p><a class="btn btn-outline" href="https://www.autoservice-ideal.ru/" target="_blank" rel="noopener noreferrer">Открыть действующий сайт ↗</a></div></section>
 <section id="contact"><div class="container split"><div><span class="label">06 / Контакты</span><h2 class="section-title">Запишитесь на обслуживание</h2><p class="section-sub">Позвоните, чтобы уточнить стоимость работ и выбрать время визита.</p><a class="btn" href="tel:+79272767160">Позвонить в автосервис</a></div><div class="contact-box"><h3>Идеал · Саранск</h3><p>ул. Пролетарская, 130В</p><a class="phone" href="tel:+79272767160">+7 (927) 276-71-60</a><p>Пн–Пт: 09:00–18:00. Остальные дни уточняйте по телефону.</p><a class="btn btn-outline" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D0%BD%D1%81%D0%BA%2C%20%D0%9F%D1%80%D0%BE%D0%BB%D0%B5%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20130%D0%92" target="_blank" rel="noopener noreferrer">Открыть карту ↗</a><p class="preview">Предварительная версия: контакты требуют подтверждения владельцем.</p></div></div></section></main>
-<footer class="footer"><div class="container"><span>© 2026 Автосервис Идеал · Саранск</span><span>Версия 0.1.21 · Предпросмотр</span></div></footer>
+<footer class="footer"><div class="container"><span>© 2026 Автосервис Идеал · Саранск</span><span>Версия 0.1.22 · Предпросмотр</span></div></footer>
 <script>
 const menu=document.getElementById('nav'),toggle=document.getElementById('menuToggle');
 function setMenu(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}
@@ -262,7 +259,7 @@ document.querySelectorAll('[data-photo]').forEach(figure=>{const img=new Image()
      links[j].setAttribute('aria-label',(on?'Увеличить фото: ':'Выбрать фото: ')+label(j));
      if(visible){links[j].querySelector('img').loading='eager';}
    });
-   position.textContent=pad(active+1)+' / '+pad(n);
+   position.textContent=pad(active+1)+' — '+pad(n);
    progress.style.width=((active+1)/n*100)+'%';
    if(focus)links[active].focus({preventScroll:true});
  }
@@ -293,39 +290,4 @@ document.querySelectorAll('[data-photo]').forEach(figure=>{const img=new Image()
  select(0,false);
 })();
 
-/* Temporary local gallery tuning; all three settings update immediately. */
-(function(){
- const root=document.getElementById('gallery');
- const settings=[
-  {id:'galleryDark',key:'dark',initial:45,max:90,unit:'%'},
-  {id:'galleryEdge',key:'edge',initial:64,max:100,unit:'%'},
-  {id:'galleryRadius',key:'radius',initial:28,max:70,unit:' px'}
- ];
- const store='ideal.gallery.preview.v1';let saved={};
- try{saved=JSON.parse(localStorage.getItem(store)||'{}')||{};}catch(e){}
- const state={};
- function render(){
-  const b=1-state.dark/100,e=state.edge/100;
-  root.style.setProperty('--gallery-center-brightness',String(b));
-  root.style.setProperty('--gallery-side-brightness',String(Math.min(.66,b*.78)));
-  root.style.setProperty('--gallery-edge',String(e));
-  root.style.setProperty('--gallery-edge-mid',String(e*.1875));
-  root.style.setProperty('--gallery-edge-side',String(e*.34375));
-  root.style.setProperty('--gallery-radius',state.radius+'px');
- }
- function apply(item,raw){
-  const n=Number(raw),v=Number.isFinite(n)?Math.max(0,Math.min(item.max,Math.round(n))):item.initial;
-  state[item.key]=v;
-  document.getElementById(item.id).value=String(v);
-  document.getElementById(item.id+'Value').textContent=v+item.unit;
- }
- function save(){try{localStorage.setItem(store,JSON.stringify(state));}catch(e){}}
- settings.forEach(item=>{
-  apply(item,saved[item.key]??item.initial);
-  const input=document.getElementById(item.id);
-  input.addEventListener('input',()=>{apply(item,input.value);render();save();});
- });
- document.getElementById('gallerySettingsReset').addEventListener('click',()=>{settings.forEach(item=>apply(item,item.initial));render();save();});
- render();
-})();
 </script></body></html>
