@@ -5,7 +5,17 @@
 #about .about-points article{display:flex;flex-direction:column;justify-content:center;padding:12px 0;border-bottom:1px solid var(--border)}
 #about .about-points article:first-child{padding-top:0}
 #about .about-points article:last-child{padding-bottom:0;border-bottom:0}
-@media(max-width:760px){#about .about-grid{grid-template-columns:minmax(0,1fr);gap:24px}#about .about-points{grid-template-rows:none;grid-auto-rows:auto}#about .about-points article{padding:16px 0}#about .about-points article:last-child{padding-bottom:0}}
+@media(max-width:760px){
+  #about .container{text-align:center}
+  #about .about-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  #about .about-panel{align-items:center;text-align:center;padding:26px 20px}
+  #about .about-panel strong{display:block;width:100%;text-align:center}
+  #about .about-panel p{max-width:36ch;margin:14px auto}
+  #about .about-panel .btn{align-self:center}
+  #about .about-points{grid-template-rows:none;grid-auto-rows:auto}
+  #about .about-points article{padding:16px 0;align-items:center;text-align:center}
+  #about .about-points article:last-child{padding-bottom:0}
+}
 
 
 
