@@ -49,7 +49,8 @@
 
 /* Shared palette; each plain section has its own glow shape and focal point. */
 :root{--glow-green:rgba(67,183,93,.085);--glow-green-alt:rgba(67,183,93,.075);--glow-graphite:#10181b}
-main > section:not(.hero):not(#services):not(.detail-hero){--glow-shape:ellipse 82% 65% at 86% 50%;background:radial-gradient(var(--glow-shape),var(--glow-green),transparent 65%),linear-gradient(180deg,var(--bg),var(--glow-graphite) 50%,var(--bg))}
+main > section:not(.hero):not(#services):not(.detail-hero){background:radial-gradient(var(--glow-shape,ellipse 82% 65% at 86% 50%),var(--glow-tint,var(--glow-green)),transparent var(--glow-fade,65%)),linear-gradient(180deg,var(--bg),var(--glow-graphite) 50%,var(--bg))}
+main > section:not(.hero):not(#services):not(.detail-hero):nth-child(even){--glow-tint:var(--glow-green-alt)}
 main > section#prices{--glow-shape:ellipse 105% 48% at 12% 35%}
 main > section#about{--glow-shape:ellipse 67% 88% at 94% 75%}
 main > section:not([id]):not([class]){--glow-shape:ellipse 100% 52% at 48% 12%}
@@ -64,4 +65,4 @@ main > section#map{--glow-shape:ellipse 105% 55% at 50% 82%}
 .service-page main > .detail-section:nth-child(6){--glow-shape:ellipse 90% 65% at 58% 85%}
 .service-page main > .detail-section:nth-child(7){--glow-shape:ellipse 75% 82% at 5% 62%}
 .service-page main > .detail-section:nth-child(8){--glow-shape:ellipse 115% 55% at 85% 20%}
-@media(max-width:760px){:root{--glow-green:rgba(67,183,93,.075);--glow-green-alt:rgba(67,183,93,.065);--glow-graphite:#10171a}}
+@media(max-width:760px){:root{--glow-green:rgba(67,183,93,.075);--glow-green-alt:rgba(67,183,93,.065);--glow-graphite:#10171a;--glow-fade:72%}}
