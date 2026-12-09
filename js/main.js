@@ -13,6 +13,7 @@ if(hero)loadHero(0);
 const brandLogo=document.getElementById('brandLogo');
 const logoSources=['assets/logo.png','ideal_4.png'];
 function loadLogo(i){if(i>=logoSources.length)return;brandLogo.onload=()=>{brandLogo.hidden=false;brandLogo.closest('.logo').classList.add('has-brand-logo');};brandLogo.onerror=()=>loadLogo(i+1);brandLogo.src=siteAsset(logoSources[i]);}
-if(brandLogo)loadLogo(0);
+// Static HTML logos load immediately; keep the loader only for older pages.
+if(brandLogo&&!brandLogo.getAttribute('src'))loadLogo(0);
 document.querySelectorAll('[data-photo]').forEach(figure=>{const img=new Image();img.alt=figure.querySelector('figcaption').textContent;img.loading='lazy';img.onload=()=>figure.querySelector('.placeholder').replaceWith(img);img.src=figure.dataset.photo;});
 
