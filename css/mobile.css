@@ -14,7 +14,9 @@
   .hero .hero-scroll-services{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;margin:0}
 }
 @media(max-width:760px){
-  html{--mobile-header-height:48px;scroll-padding-top:calc(var(--mobile-header-height) + 12px)}
+  /* On phones, avoid a reserved scrollbar gutter beside full-bleed content. Scrolling remains enabled. */
+  html{--mobile-header-height:48px;scroll-padding-top:calc(var(--mobile-header-height) + 12px);scrollbar-width:none;scrollbar-gutter:auto}
+  html::-webkit-scrollbar{display:none;width:0;height:0}
   .header .header-inner{height:var(--mobile-header-height);padding-inline:16px;gap:8px}
   .header .logo{min-width:0;gap:5px}
   .header .logo.has-brand-logo{min-width:62px;justify-content:flex-start}
