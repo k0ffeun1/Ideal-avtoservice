@@ -9,7 +9,7 @@
 #about .about-points article:first-child{padding-top:0}
 #about .about-points article:last-child{padding-bottom:0;border-bottom:0}
 @media(max-width:760px){
-  #about .container{text-align:center}
+  #about .container{text-align:left}
   #about .about-grid{grid-template-columns:minmax(0,1fr);gap:24px}
   #about .about-panel{align-items:center;text-align:center;padding:26px 20px}
   #about .about-points{grid-template-rows:none;grid-auto-rows:auto}
