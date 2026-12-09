@@ -1,5 +1,6 @@
 /* Route handoff: request location only on an explicit click. */
 (function(){
+ if(location.protocol==='file:')return;
  const destination='54.200902,45.176976';
  const base='https://yandex.ru/maps/?mode=routes&rtt=auto';
  function routeUrl(origin){return base+'&rtext='+encodeURIComponent((origin||'')+'~'+destination);}
@@ -37,6 +38,12 @@
 (function(){
  const root=document.getElementById('idealMap'),status=document.getElementById('idealMapStatus'),centerButton=document.getElementById('idealMapCenter');
  if(!root||!status||!centerButton)return;
+ if(location.protocol==='file:'){
+  document.getElementById('map').classList.add('is-offline');
+  document.querySelector('#map .map-offline-address').hidden=false;
+  root.setAttribute('aria-hidden','true');
+  return;
+ }
  const center=[45.176976,54.200902],zoom=16;
  const cdn='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/';
  const route=document.querySelector('#map .map-link').href;
@@ -151,7 +158,7 @@
   }catch(e){fail();}
  }
  function start(){
-  if(started)return;started=true;timer=setTimeout(fail,20000);
+  if(started)return;started=true;status.hidden=false;timer=setTimeout(fail,20000);
   const css=document.createElement('link');css.rel='stylesheet';css.href=cdn+'maplibre-gl.css';
   css.onerror=fail;
   css.onload=()=>{const js=document.createElement('script');js.src=cdn+'maplibre-gl.js';js.onload=init;js.onerror=fail;document.head.append(js);};

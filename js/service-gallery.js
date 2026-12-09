@@ -17,12 +17,6 @@
       [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
       status.textContent='Фото '+(current+1)+' из '+slides.length;
     }
-    function load(slide){return new Promise(resolve=>{
-      const img=new Image();
-      img.onload=()=>resolve(slide);
-      img.onerror=()=>resolve(null);
-      img.src=slide.src;
-    });}
     previous.addEventListener('click',()=>show(current-1));
     next.addEventListener('click',()=>show(current+1));
     gallery.addEventListener('keydown',e=>{
@@ -40,14 +34,12 @@
       if(slides.length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(current+(dx<0?1:-1));
     },{passive:true});
     viewport.addEventListener('touchcancel',()=>{start=null;});
-    Promise.all(candidates.map(load)).then(found=>{
-      slides=found.filter(Boolean);
-      if(!slides.length){gallery.hidden=true;return;}
-      slides.forEach((slide,i)=>{
-        const b=document.createElement('button');b.type='button';
-        b.setAttribute('aria-label','Фото '+(i+1));b.addEventListener('click',()=>show(i));dots.append(b);
-      });
-      controls.hidden=slides.length<2;show(0);
+    slides=candidates;
+    if(!slides.length){gallery.hidden=true;return;}
+    slides.forEach((slide,i)=>{
+      const b=document.createElement('button');b.type='button';
+      b.setAttribute('aria-label','Фото '+(i+1));b.addEventListener('click',()=>show(i));dots.append(b);
     });
+    controls.hidden=slides.length<2;show(0);
   });
 })();

@@ -6,7 +6,7 @@
  const dots=Array.from(root.querySelectorAll('.gallery-dot'));
  const dialog=root.querySelector('.gallery-dialog'),photo=dialog.querySelector('img');
  const n=links.length;if(!n)return;
- let active=0,modalIndex=0,opener=null,start=null,lastSwipe=0;
+ let active=0,modalIndex=0,opener=null,start=null,lastSwipe=0,near=false;
  const wrap=x=>((x%n)+n)%n;
  function offset(i,a){let d=wrap(i-a);return d>n/2?d-n:d;}
  function label(i){const link=links[i];return link.querySelector('img').alt+(link.dataset.stock==='true'?' · пример Pexels':'');}
@@ -22,13 +22,14 @@
      slide.classList.toggle('is-left',d===-1);slide.classList.toggle('is-right',d===1);
      slide.setAttribute('aria-hidden',String(!visible));links[j].tabIndex=on?0:-1;
      links[j].setAttribute('aria-label',(on?'Увеличить фото: ':'Выбрать фото: ')+label(j));
-     if(visible){links[j].querySelector('img').loading='eager';}
+     if(visible&&near){const img=links[j].querySelector('img');if(!img.hasAttribute('src'))img.src=img.dataset.src;img.loading='eager';}
    });
    dots.forEach((dot,j)=>{dot.classList.toggle('is-active',j===active);dot.setAttribute('aria-current',String(j===active));});
    if(focus)links[active].focus({preventScroll:true});
  }
  function show(i){modalIndex=wrap(i);const link=links[modalIndex];photo.src=link.href;photo.alt=link.querySelector('img').alt;photo.alt=label(modalIndex);}
  track.classList.add('is-coverflow');
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){near=true;observer.disconnect();select(active,false);}},{rootMargin:'400px'});observer.observe(root);}else near=true;
  links.forEach((link,i)=>{
    const img=link.querySelector('img');
    link.addEventListener('click',e=>{
