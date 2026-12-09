@@ -52,10 +52,10 @@
 
 /* Single centered booking CTA and photographic service hero. */
 .service-page .detail-hero .detail-actions{justify-content:center}
-.service-page .detail-hero .detail-actions .btn{width:250px;max-width:100%}
-.service-page .detail-visual.detail-visual-photo-wrap{padding:0;overflow:hidden;position:relative;width:100%;margin-inline:auto}
-.service-page .detail-visual-photo{display:block;width:100%;aspect-ratio:4/4.3;object-fit:cover;object-position:58% 65%}
+.service-page .detail-hero .detail-actions .btn{width:250px;max-width:100%;height:44px;min-height:44px;padding:9px 12px;border-radius:10px;font-size:14px}
+.service-page .detail-visual.detail-visual-photo-wrap{padding:0;overflow:hidden;position:relative;width:100%;aspect-ratio:4/3;max-height:400px;margin-inline:auto;align-self:center;border-radius:20px}
+.service-page .detail-visual-photo{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 76%}
 .service-page .detail-visual-photo-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.04),rgba(11,15,20,.14));pointer-events:none}
 .service-page .detail-visual[hidden]{display:none}
 .service-page .detail-grid:has(.detail-visual[hidden]){grid-template-columns:minmax(0,1fr)}
-@media(max-width:760px){.service-page .detail-visual-photo{aspect-ratio:4/4.3;object-position:58% 65%}}
+@media(max-width:760px){.service-page .detail-visual.detail-visual-photo-wrap{aspect-ratio:4/3;max-height:360px;border-radius:14px}.service-page .detail-visual-photo{object-position:50% 76%}}
