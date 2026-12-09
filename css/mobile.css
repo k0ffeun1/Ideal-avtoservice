@@ -1,6 +1,11 @@
 /* Mobile hero: preserve the 60% photo crop and overlap its dark lower edge with the content. */
 .header .header-mobile-phone{display:none}
-.hero .hero-book-mobile,.hero .hero-scroll-services{display:none}
+.hero .hero-scroll-services{display:none}
+/* Same booking button on desktop and mobile. */
+@media(min-width:761px){
+  .hero .actions .hero-book{width:250px;max-width:100%;height:44px;min-height:44px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.3}
+  .hero .actions .btn-outline{height:44px;min-height:44px;padding-block:9px}
+}
 @media(max-width:760px){
   html{--mobile-header-height:48px;scroll-padding-top:calc(var(--mobile-header-height) + 12px)}
   .header .header-inner{height:var(--mobile-header-height);padding-inline:16px;gap:8px}
@@ -34,8 +39,6 @@
   .hero .actions .btn{width:100%;height:44px;min-height:44px;padding:9px 7px;font-size:clamp(12px,3.4vw,14px);gap:0;text-align:center;line-height:1.3;color:var(--text-muted);border:1px solid var(--border)}
   .hero .actions .btn:not(.btn-outline){background:var(--accent);border-color:transparent;color:#07170b;border-radius:10px;font-weight:700;font-size:14px}
   .hero .actions .btn:not(.btn-outline):hover{background:#5bcd73}
-  .hero .hero-book-desktop,.hero .hero-book-arrow{display:none}
-  .hero .hero-book-mobile{display:inline}
   .hero .trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin-top:22px;align-items:start}
   .hero .trust > div{padding-top:8px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:stretch}
   .hero .trust .trust-rating{display:flex;flex-direction:column;align-items:stretch;width:100%}
