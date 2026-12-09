@@ -12,6 +12,9 @@
 #contact .contact-intro .section-sub{margin:14px 0 24px}
 #contact .contact-intro .section-title{margin:12px 0 0}
 #contact .contact-intro .btn{margin-top:auto}
+#contact .contact-box{justify-content:center;gap:8px}
+#contact .contact-box p{margin:0}
+#contact .contact-box .phone{margin:4px 0;line-height:1.35}
 #contact .contact-box p:last-child{margin-bottom:0}
 @media(max-width:760px){#contact .contact-intro,#contact .contact-box{justify-content:flex-start}#contact .contact-intro .btn{margin-top:0}}
 
