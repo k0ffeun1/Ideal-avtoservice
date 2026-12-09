@@ -5,7 +5,7 @@
   const controls=section.querySelector('.services-bg-controls');
   const button=section.querySelector('.services-bg-toggle');
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=window.matchMedia('(max-width:760px)');
+  const mobile=window.matchMedia('(max-width:760px), (min-width:761px) and (max-width:1366px) and (orientation:portrait)');
   const sources=[{"local":"assets/services-bg-01.webp","remote":"https://static.tildacdn.com/tild3565-3638-4161-a163-623236613737/IMG_20251009_173303.jpg"},{"local":"assets/services-bg-02.webp","remote":"https://static.tildacdn.com/tild6565-3239-4363-b639-636435643634/DSC00216.jpg"},{"local":"assets/services-bg-03.webp","remote":"https://static.tildacdn.com/tild3839-6232-4263-b865-646134376234/_2.jpg"},{"local":"assets/services-bg-04.webp","remote":"https://static.tildacdn.com/tild3835-6637-4866-b336-646361366236/IMG_20250725_132903.jpg"}];
   let images=[],index=0,active=0,timer=null,paused=false,visible=false,loading=false,nextSource=0;
   const interval=7000;
