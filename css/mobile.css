@@ -83,3 +83,24 @@
   .service-page main .detail-price > .btn{justify-self:center;margin-inline:auto}
   .service-page main .detail-back{display:flex;width:fit-content;max-width:100%;margin-inline:auto;justify-content:center;text-align:center}
 }
+
+/* Prevent mobile viewport expansion from overflowing descendants. Keep vertical
+   page scrolling and the intentionally scrollable price/gallery tracks intact. */
+@media(max-width:760px){
+  html{overflow-x:clip}
+  body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  main,.footer{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  main > section{max-width:100%;min-width:0}
+  main .container,.footer .container{width:100%;min-width:0}
+  .header .nav{white-space:normal;overflow-wrap:anywhere}
+  main h1,main h2,main h3,main p{overflow-wrap:break-word}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps > .step,#prices .price-heading > div,#map .map-heading > div{min-width:0;max-width:100%}
+  #contact .phone{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .steps{gap:16px}
+  .step h3{font-size:14px;hyphens:auto;overflow-wrap:anywhere}
+  #contact .contact-box{padding-inline:18px}
+  #prices .price-card{padding-inline:18px}
+}
