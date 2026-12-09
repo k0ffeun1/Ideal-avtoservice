@@ -47,8 +47,21 @@
 @media(max-width:360px){.hero .trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .trust-rating{display:block}.trust-rating strong{display:flex;align-items:center;gap:5px}.trust-rating svg{width:1em;height:1em;flex:none}.trust-rating:hover span{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
 
-/* Shared background for plain content sections. Photographic sections and cards retain their own backgrounds. */
-:root{--section-glow:radial-gradient(ellipse at 86% 50%,rgba(67,183,93,.085),transparent 65%),linear-gradient(180deg,var(--bg) 0%,#10181b 50%,var(--bg) 100%);--section-glow-alt:radial-gradient(ellipse at 14% 50%,rgba(67,183,93,.075),transparent 65%),linear-gradient(180deg,var(--bg) 0%,#10171b 50%,var(--bg) 100%)}
-main > section:not(.hero):not(#services):not(.detail-hero){background:var(--section-glow)}
-main > section:not(.hero):not(#services):not(.detail-hero):nth-child(even){background:var(--section-glow-alt)}
-@media(max-width:760px){:root{--section-glow:radial-gradient(ellipse at 88% 50%,rgba(67,183,93,.075),transparent 72%),linear-gradient(180deg,var(--bg),#10171a 50%,var(--bg));--section-glow-alt:radial-gradient(ellipse at 12% 50%,rgba(67,183,93,.065),transparent 72%),linear-gradient(180deg,var(--bg),#10171a 50%,var(--bg))}}
+/* Shared palette; each plain section has its own glow shape and focal point. */
+:root{--glow-green:rgba(67,183,93,.085);--glow-green-alt:rgba(67,183,93,.075);--glow-graphite:#10181b}
+main > section:not(.hero):not(#services):not(.detail-hero){--glow-shape:ellipse 82% 65% at 86% 50%;background:radial-gradient(var(--glow-shape),var(--glow-green),transparent 65%),linear-gradient(180deg,var(--bg),var(--glow-graphite) 50%,var(--bg))}
+main > section#prices{--glow-shape:ellipse 105% 48% at 12% 35%}
+main > section#about{--glow-shape:ellipse 67% 88% at 94% 75%}
+main > section:not([id]):not([class]){--glow-shape:ellipse 100% 52% at 48% 12%}
+main > section#gallery{--glow-shape:ellipse 90% 65% at 80% 18%}
+main > section#reviews{--glow-shape:ellipse 115% 53% at 20% 62%}
+main > section#contact{--glow-shape:ellipse 72% 90% at 90% 45%}
+main > section#map{--glow-shape:ellipse 105% 55% at 50% 82%}
+.service-page main > .detail-section:nth-child(2){--glow-shape:ellipse 85% 72% at 8% 30%}
+.service-page main > .detail-section:nth-child(3){--glow-shape:ellipse 100% 50% at 72% 78%}
+.service-page main > .detail-section:nth-child(4){--glow-shape:ellipse 70% 90% at 95% 40%}
+.service-page main > .detail-section:nth-child(5){--glow-shape:ellipse 110% 48% at 25% 14%}
+.service-page main > .detail-section:nth-child(6){--glow-shape:ellipse 90% 65% at 58% 85%}
+.service-page main > .detail-section:nth-child(7){--glow-shape:ellipse 75% 82% at 5% 62%}
+.service-page main > .detail-section:nth-child(8){--glow-shape:ellipse 115% 55% at 85% 20%}
+@media(max-width:760px){:root{--glow-green:rgba(67,183,93,.075);--glow-green-alt:rgba(67,183,93,.065);--glow-graphite:#10171a}}
