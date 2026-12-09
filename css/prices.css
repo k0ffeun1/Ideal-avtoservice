@@ -1,0 +1,30 @@
+/* SIDPRO-inspired price cards, horizontal snap carousel. */
+#prices .price-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+#prices .price-heading .section-sub{margin:0}
+#prices .price-nav{display:flex;gap:12px;flex-shrink:0}
+#prices .price-nav button{width:46px;height:46px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);display:grid;place-items:center;transition:border-color .2s,color .2s}
+#prices .price-nav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+#prices .price-nav button:disabled{opacity:.3;cursor:default}
+#prices .price-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#prices .price-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none;padding:2px 0 12px}
+#prices .price-track::-webkit-scrollbar{display:none}
+#prices .price-card{display:flex;flex-direction:column;min-width:0;min-height:360px;padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);scroll-snap-align:start;transition:border-color .25s,box-shadow .25s}
+#prices .price-card.is-accent{border-color:var(--accent);box-shadow:inset 0 0 24px rgba(67,183,93,.035)}
+#prices .price-card h3{font-size:clamp(15px,1.4vw,19px);line-height:1.35;margin-bottom:8px}
+#prices .price-sub{color:var(--text-muted);font-size:13px;line-height:1.5;min-height:40px}
+#prices .price-card ul{list-style:none;padding:0;margin:20px 0 28px}
+#prices .price-card li{display:flex;align-items:flex-start;gap:12px;padding:11px 0;font-size:14px;line-height:1.5;border-bottom:1px solid var(--border)}
+#prices .price-card li:last-child{border-bottom:0}
+#prices .price-card li svg{width:17px;height:21px;flex:0 0 17px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#prices .price-value{margin-top:auto;font:600 clamp(20px,2vw,26px)/1.3 var(--font-display)}
+#prices .price-card.is-accent .price-value{color:var(--accent)}
+#prices .price-value small{display:block;color:var(--text-muted);font:500 11px/1.6 var(--font-body);margin-top:7px}
+#prices .price-contact{align-self:flex-start;margin-top:18px;color:var(--accent);font-size:13px;font-weight:600}
+#prices .price-contact:hover{text-decoration:underline}
+#prices .price-dots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+#prices .price-dot{width:8px;height:8px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--surface-2);transition:width .2s,background .2s}
+#prices .price-dot.is-active{width:24px;border-color:var(--accent);border-radius:100px;background:var(--accent)}
+@media(max-width:960px){#prices .price-track{grid-auto-columns:calc((100% - 20px)/2)}#prices .price-card{padding:24px}}
+@media(max-width:620px){#prices .price-track{grid-auto-columns:100%;gap:12px}#prices .price-heading{gap:16px;flex-wrap:wrap;margin-bottom:22px}#prices .price-card{min-height:330px}#prices .price-nav button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){#prices .price-card,#prices .price-dot,#prices .price-nav button{transition:none!important}}
+

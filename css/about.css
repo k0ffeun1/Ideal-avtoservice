@@ -1,0 +1,11 @@
+/* About: heading above both columns, aligned top and bottom. */
+#about .about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:stretch}
+#about .about-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+#about .about-points{min-width:0;display:grid;grid-template-rows:repeat(3,minmax(min-content,1fr));gap:0;align-items:stretch}
+#about .about-points article{display:flex;flex-direction:column;justify-content:center;padding:12px 0;border-bottom:1px solid var(--border)}
+#about .about-points article:first-child{padding-top:0}
+#about .about-points article:last-child{padding-bottom:0;border-bottom:0}
+@media(max-width:760px){#about .about-grid{grid-template-columns:minmax(0,1fr);gap:24px}#about .about-points{grid-template-rows:none;grid-auto-rows:auto}#about .about-points article{padding:16px 0}#about .about-points article:last-child{padding-bottom:0}}
+
+
+

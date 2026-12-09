@@ -1,0 +1,46 @@
+/* Services: common rotating photo background, not individual card photos. */
+#services{position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}
+#services .container{position:relative;z-index:1}
+.services-backdrop{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.services-bg-layer{position:absolute;inset:0;background-size:cover;background-position:center 48%;background-repeat:no-repeat;opacity:0;transition:opacity 1.5s ease;filter:saturate(.48) brightness(.65)}
+.services-bg-layer.active{opacity:1}
+.services-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,15,20,.90) 13%,rgba(11,15,20,.78) 48%,rgba(11,15,20,.89) 82%,var(--bg) 100%),linear-gradient(90deg,rgba(11,15,20,.47),rgba(11,15,20,.12) 65%,rgba(11,15,20,.25))}
+#services.has-services-photo .service{background:rgba(20,26,34,.76);border-color:rgba(151,168,174,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+#services.has-services-photo .service:hover,#services.has-services-photo .service:focus-within{background:rgba(20,26,34,.9);border-color:var(--accent)}
+#services.has-services-photo .service p{color:#c1cbd4}
+#services.has-services-photo .service a{color:#70d485}
+#services.has-services-photo .section-sub{color:#c1cbd4}
+.services-bg-controls{display:flex;justify-content:flex-end;margin-top:12px}
+.services-bg-controls[hidden]{display:none}
+.services-bg-toggle{display:flex;align-items:center;gap:6px;border:1px solid rgba(151,168,174,.3);background:rgba(11,15,20,.65);border-radius:8px;color:#c1cbd4;font-size:12px;padding:6px 10px}
+.services-bg-toggle svg{width:15px;height:15px}
+.services-bg-toggle .play-icon,.services-bg-toggle[aria-pressed="true"] .pause-icon{display:none}
+.services-bg-toggle[aria-pressed="true"] .play-icon{display:block}
+@media(max-width:760px){.services-bg-layer{background-position:center}.services-backdrop:after{background:linear-gradient(180deg,var(--bg),rgba(11,15,20,.87) 16%,rgba(11,15,20,.85) 80%,var(--bg))}#services.has-services-photo .service{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,26,34,.85)}}
+@media(prefers-reduced-motion:reduce){.services-bg-layer{transition:none!important}}
+
+/* Accent scrollbar across the site. */
+html{scrollbar-color:#43B75D #0B0F14;scrollbar-width:thin}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:#0B0F14}
+::-webkit-scrollbar-thumb{background:#43B75D;border-radius:100px}
+::-webkit-scrollbar-thumb:hover{background:#58cf73}
+
+
+/* Minimal service index: stable rows, open background, generous spacing. */
+#services .service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,76px);margin-top:36px;border-top:1px solid rgba(151,168,174,.22)}
+#services .service-line{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:18px;min-height:110px;padding:20px 4px;color:var(--text);border-bottom:1px solid rgba(151,168,174,.22);text-decoration:none;transition:border-color .22s,color .22s}
+
+
+#services .service-line-copy h3{margin:0 0 8px;font-size:clamp(15px,1.4vw,19px);line-height:1.35;transition:color .22s}
+#services .service-line-copy p{margin:0;font-size:13px;line-height:1.55;color:#aab8c5}
+
+#services .service-line:hover,#services .service-line:focus-visible{border-bottom-color:var(--accent)}
+#services .service-line:hover h3,#services .service-line:focus-visible h3{color:var(--accent)}
+
+#services .service-line:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:760px){#services .service-list{grid-template-columns:minmax(0,1fr);margin-top:24px}#services .service-line{min-height:96px;gap:12px;padding:16px 2px;grid-template-columns:minmax(0,1fr)}#services .service-line-copy h3{font-size:15px}#services .service-line-copy p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#services .service-line,#services .service-line-copy h3{transition:none!important}}
+
+.services-bg-toggle[hidden]{display:none}
+

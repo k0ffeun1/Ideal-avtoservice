@@ -1,0 +1,3 @@
+/* Directional vignette on the two outer gallery photos only. */
+#gallery .gallery-slide.is-left .gallery-open:after{background:linear-gradient(90deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.94) 18%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.18) 100%);opacity:1}
+#gallery .gallery-slide.is-right .gallery-open:after{background:linear-gradient(270deg,rgba(0,0,0,1) 0%,rgba(0,0,0,.94) 18%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.18) 100%);opacity:1}

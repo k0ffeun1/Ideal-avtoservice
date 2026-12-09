@@ -1,0 +1,8 @@
+/* Gallery captions removed; keep temporary stock provenance discreet. */
+#gallery .gallery-stock-mark{position:absolute;bottom:10px;left:12px;z-index:3;padding:3px 6px;border-radius:4px;background:rgba(11,15,20,.8);color:#e0e5e9;font-size:10px;pointer-events:none}
+#gallery .gallery-dots{margin-top:8px}
+#reviews .reviews-more.is-enhanced[open]>summary{display:none}
+#reviews .reviews-collapse{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 0;color:var(--accent);font-size:14px;font-weight:600;background:none;border:0;border-top:1px solid var(--border)}
+#reviews .reviews-collapse[hidden]{display:none}
+#reviews .reviews-more[open] .reviews-collapse .review-more-mark{transform:translateY(2px) rotate(225deg)}
+#reviews .reviews-more.is-enhanced[open] .review-entry:first-child,#reviews .reviews-more.is-enhanced[open] .review-entry:nth-child(2){border-top:0}
