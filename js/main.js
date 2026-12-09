@@ -6,7 +6,7 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(fal
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 const hero=document.querySelector('.hero');
 const heroSources=['assets/hero.webp','assets/hero.png','assets/hero.jpg','assets/hero.jpeg'];
-function loadHero(i){if(i>=heroSources.length)return;const img=new Image();img.onload=()=>{hero.style.setProperty('--hero-image', 'url("'+heroSources[i]+'")');hero.classList.add('has-photo');};img.onerror=()=>loadHero(i+1);img.src=heroSources[i];}
+function loadHero(i){if(i>=heroSources.length)return;const img=new Image();img.onload=()=>{hero.style.setProperty('--hero-image', 'url('+JSON.stringify(img.src)+')');hero.classList.add('has-photo');};img.onerror=()=>loadHero(i+1);img.src=heroSources[i];}
 loadHero(0);
 const brandLogo=document.getElementById('brandLogo');
 const logoSources=['assets/logo.png','ideal_4.png'];
