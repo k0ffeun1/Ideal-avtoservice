@@ -2,22 +2,22 @@
 .header .header-mobile-phone{display:none}
 .hero .hero-book-mobile,.hero .hero-scroll-services{display:none}
 @media(max-width:760px){
-  html{--mobile-header-height:56px;scroll-padding-top:calc(var(--mobile-header-height) + 12px)}
-  .header .header-inner{height:var(--mobile-header-height);padding-inline:20px;gap:10px}
+  html{--mobile-header-height:48px;scroll-padding-top:calc(var(--mobile-header-height) + 12px)}
+  .header .header-inner{height:var(--mobile-header-height);padding-inline:16px;gap:8px}
   .header .logo{min-width:0;gap:5px}
   .header .logo.has-brand-logo{min-width:62px;justify-content:flex-start}
-  .header .brand-logo{height:42px;max-width:76px;transform:none}
+  .header .brand-logo{height:40px;max-width:72px;transform:none}
   .header .header-contact{gap:0;margin-left:auto}
-  .header .header-mobile-phone{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--border);border-radius:11px;color:var(--accent)}
-  .header .header-mobile-phone svg{width:21px;height:21px}
+  .header .header-mobile-phone{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--border);border-radius:9px;color:var(--accent)}
+  .header .header-mobile-phone svg{width:19px;height:19px}
   .header .header-book,.header .header-map,.header .header-phone-block{display:none}
-  .header .menu-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:11px;padding:0;line-height:1;font-size:20px}
+  .header .menu-toggle{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:9px;padding:0;line-height:1;font-size:18px}
   .header .nav{top:var(--mobile-header-height);max-height:calc(100vh - var(--mobile-header-height));max-height:calc(100dvh - var(--mobile-header-height));overflow-y:auto}
 
   .hero{--hero-overlap:clamp(26px,6.6vh,60px);--hero-overlap:clamp(26px,6.6svh,60px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:var(--mobile-header-height) 0 0;background:var(--bg)}
   .hero:before,.hero.has-photo:before{
     position:relative;inset:auto;display:block;flex:none;
-    --hero-photo-height:max(220px,calc(60vh - 33.6px));--hero-photo-height:max(220px,calc(60svh - 33.6px));
+    --hero-photo-height:max(220px,calc(60vh - 28.8px));--hero-photo-height:max(220px,calc(60svh - 28.8px));
     width:100%;height:var(--hero-photo-height);min-height:220px;aspect-ratio:auto;max-height:none;
     background-color:var(--bg);
     background-image:linear-gradient(180deg,rgba(11,15,20,.34) 0%,rgba(11,15,20,.38) 60%,rgba(11,15,20,.62) 78%,rgba(11,15,20,.97) 89%,var(--bg) 100%),var(--hero-image,url('../assets/hero.png'));
@@ -26,14 +26,14 @@
     pointer-events:none
   }
   .hero .hero-grid,.hero .photo-note{display:none}
-  .hero .hero-content{width:100%;max-width:580px;margin:calc(-1 * var(--hero-overlap)) auto 0;padding:0 20px 14px;z-index:1;flex:1 0 auto;min-height:calc(40vh - 22.4px);min-height:calc(40svh - 22.4px);display:flex;flex-direction:column;justify-content:flex-start;text-align:center}
+  .hero .hero-content{width:100%;max-width:580px;margin:calc(-1 * var(--hero-overlap)) auto 0;padding:0 20px 14px;z-index:1;flex:1 0 auto;min-height:calc(40vh - 19.2px);min-height:calc(40svh - 19.2px);display:flex;flex-direction:column;justify-content:flex-start;text-align:center}
   .hero h1{max-width:none;font-size:clamp(22px,6.3vw,34px);line-height:1.22;letter-spacing:-.045em;text-wrap:initial}
   .hero p{font-size:clamp(12px,3.55vw,15px);line-height:1.5;margin-top:10px}
   .hero .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:20px auto 0;width:100%;max-width:250px;align-items:stretch}
   .hero .actions .btn-outline{display:none}
   .hero .actions .btn{width:100%;height:44px;min-height:44px;padding:9px 7px;font-size:clamp(12px,3.4vw,14px);gap:0;text-align:center;line-height:1.3;color:var(--text-muted);border:1px solid var(--border)}
-  .hero .actions .btn:not(.btn-outline){background:#173a25;border-color:var(--accent)}
-  .hero .actions .btn:not(.btn-outline):hover{background:#1d432c}
+  .hero .actions .btn:not(.btn-outline){background:var(--accent);border-color:transparent;color:#07170b;border-radius:10px;font-weight:700;font-size:14px}
+  .hero .actions .btn:not(.btn-outline):hover{background:#5bcd73}
   .hero .hero-book-desktop,.hero .hero-book-arrow{display:none}
   .hero .hero-book-mobile{display:inline}
   .hero .trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin-top:22px;align-items:start}
