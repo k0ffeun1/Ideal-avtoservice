@@ -46,3 +46,9 @@
 @media(max-width:760px){.header .header-inner{padding-inline:18px}.hero .trust{gap:9px;margin-top:22px;max-width:100%}.hero .trust strong{font-size:clamp(12px,3vw,16px)}.hero .trust span{font-size:10px}}
 @media(max-width:360px){.hero .trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .trust-rating{display:block}.trust-rating strong{display:flex;align-items:center;gap:5px}.trust-rating svg{width:1em;height:1em;flex:none}.trust-rating:hover span{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+
+/* Shared background for plain content sections. Photographic sections and cards retain their own backgrounds. */
+:root{--section-glow:radial-gradient(ellipse at 86% 50%,rgba(67,183,93,.085),transparent 65%),linear-gradient(180deg,var(--bg) 0%,#10181b 50%,var(--bg) 100%);--section-glow-alt:radial-gradient(ellipse at 14% 50%,rgba(67,183,93,.075),transparent 65%),linear-gradient(180deg,var(--bg) 0%,#10171b 50%,var(--bg) 100%)}
+main > section:not(.hero):not(#services):not(.detail-hero){background:var(--section-glow)}
+main > section:not(.hero):not(#services):not(.detail-hero):nth-child(even){background:var(--section-glow-alt)}
+@media(max-width:760px){:root{--section-glow:radial-gradient(ellipse at 88% 50%,rgba(67,183,93,.075),transparent 72%),linear-gradient(180deg,var(--bg),#10171a 50%,var(--bg));--section-glow-alt:radial-gradient(ellipse at 12% 50%,rgba(67,183,93,.065),transparent 72%),linear-gradient(180deg,var(--bg),#10171a 50%,var(--bg))}}
